@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="SignalDesk: security findings dashboard built with FastAPI" />
+  <title>SignalDesk — Security Findings</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script defer src="/static/app.js"></script>
+</head>
+<body data-read-only="{{ 'true' if read_only else 'false' }}">
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><span>SignalDesk<small>SECURITY OPERATIONS</small></span></div>
+      <div class="nav-title">WORKSPACE</div>
+      <nav><a href="/" class="nav-link active">Overview</a><a href="/docs" class="nav-link">API documentation ↗</a></nav>
+      <div class="sidebar-bottom"><div class="signal"><span class="dot"></span> System operational</div><p>Portfolio project · FastAPI + SQLite</p></div>
+    </aside>
+    <main class="content">
+      <header class="topbar"><span>WORKSPACE / OVERVIEW</span><span class="environment">DEMO ENVIRONMENT</span></header>
+      <section class="page-heading"><div><div class="eyebrow">SECURITY MONITORING</div><h1>Findings overview</h1><p>Track, review and resolve security findings in one place.</p></div><button id="open-dialog" class="primary-button">+ New finding</button></section>
+      <div id="read-only-banner" class="notice" hidden>This hosted showcase is read-only. Run the project locally to create or edit findings.</div>
+      <section class="metrics" aria-label="Dashboard metrics"><article class="metric"><span>Total findings</span><strong id="count-total">—</strong><small>Across all sources</small></article><article class="metric"><span>Critical severity</span><strong id="count-critical">—</strong><small>Immediate attention</small></article><article class="metric"><span>High severity</span><strong id="count-high">—</strong><small>Priority review</small></article><article class="metric"><span>Resolved</span><strong id="count-resolved">—</strong><small>Completed investigations</small></article></section>
+      <section class="panel"><div class="panel-heading"><div><h2>Security findings</h2><p>Search and filter your findings.</p></div><span id="results-count" class="results-count">Loading…</span></div>
+        <div class="toolbar"><label class="search-label"><span class="sr-only">Search findings</span><input id="search" type="search" placeholder="Search findings or sources…" /></label><label><span class="sr-only">Filter severity</span><select id="severity-filter"><option value="">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label><label><span class="sr-only">Filter status</span><select id="status-filter"><option value="">All statuses</option><option value="open">Open</option><option value="investigating">Investigating</option><option value="resolved">Resolved</option></select></label></div>
+        <div class="table-wrap"><table><thead><tr><th>FINDING</th><th>SEVERITY</th><th>SOURCE</th><th>STATUS</th><th>CREATED</th><th>ACTION</th></tr></thead><tbody id="finding-rows"><tr><td colspan="6">Loading findings…</td></tr></tbody></table></div>
+        <p id="message" class="message" role="status"></p>
+      </section>
+      <footer>SignalDesk v0.1 · Sample data only · <a href="/docs">Explore the REST API</a></footer>
+    </main>
+  </div>
+  <dialog id="new-finding-dialog"><form id="new-finding-form"><div class="dialog-heading"><h2>New security finding</h2><button type="button" id="close-dialog" class="icon-button" aria-label="Close">×</button></div><label>Finding title<input required minlength="3" maxlength="120" name="title" placeholder="e.g. Public credential exposed" /></label><label>Source<select name="source" required><option value="GitWatch">GitWatch</option><option value="CredWatch">CredWatch</option><option value="PhishWatch">PhishWatch</option><option value="Manual review">Manual review</option></select></label><label>Severity<select name="severity" required><option value="medium">Medium</option><option value="low">Low</option><option value="high">High</option><option value="critical">Critical</option></select></label><label>Description<textarea name="description" maxlength="2000" rows="3" placeholder="What did we detect?"></textarea></label><p id="form-error" role="alert" class="error-text"></p><button class="primary-button" type="submit">Save finding</button></form></dialog>
+</body>
+</html>
